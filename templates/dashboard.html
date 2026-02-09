@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CompraSmart</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>Dashboard</h1>
+
+<p>Empresa: {{ empresa }}</p>
+
+<div>Notas aprovadas: {{ dados.notas }}</div>
+<div>Valor comprado: R$ {{ dados.valor }}</div>
+<div>Economia: R$ {{ dados.economia }}</div>
+<div>Fornecedores: {{ dados.fornecedores }}</div>
+
+<a href="/logout">Sair</a>
+
+
+</body>
+</html>
