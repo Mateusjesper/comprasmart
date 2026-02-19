@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Importar Nota Fiscal • CompraSmart</title>
+
+<link rel="stylesheet" href="/static/dashboard.css">
+
+
+<style>
+
+/* ====================================
+CONTAINER
+==================================== */
+
+.import-container {
+
+max-width:600px;
+
+background:#1e293b;
+
+padding:30px;
+
+border-radius:12px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+
+animation:fadeIn .4s ease;
+
+}
+
+
+/* ANIMAÇÃO */
+
+@keyframes fadeIn {
+
+from {
+
+opacity:0;
+transform:translateY(10px);
+
+}
+
+to {
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+
+/* DRAG AREA */
+
+.drop-area {
+
+border:2px dashed #334155;
+
+padding:40px;
+
+text-align:center;
+
+border-radius:10px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+.drop-area:hover {
+
+border-color:orange;
+
+background:#0f172a;
+
+}
+
+
+.drop-area.dragover {
+
+border-color:#22c55e;
+
+background:#022c22;
+
+}
+
+
+/* INPUT ESCONDIDO */
+
+input[type=file] {
+
+display:none;
+
+}
+
+
+/* TEXTO */
+
+.drop-area h3 {
+
+margin-bottom:10px;
+
+}
+
+
+/* FILE NAME */
+
+.file-name {
+
+margin-top:10px;
+
+color:#22c55e;
+
+font-size:14px;
+
+}
+
+
+/* BOTÃO */
+
+.btn-import {
+
+margin-top:20px;
+
+width:100%;
+
+font-size:16px;
+
+padding:12px;
+
+}
+
+
+/* STATUS */
+
+.status-msg {
+
+margin-top:15px;
+
+font-size:14px;
+
+}
+
+.success {
+
+color:#22c55e;
+
+}
+
+.error {
+
+color:#ef4444;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<!-- SIDEBAR -->
+
+<div id="sidebar" class="sidebar">
+
+<div class="sidebar-header">
+
+<button id="toggleSidebar" class="toggle">☰</button>
+
+<span class="logo">CompraSmart</span>
+
+</div>
+
+
+<nav class="sidebar-menu">
+
+<a href="/" class="menu-item">
+
+<span class="icon">📊</span>
+
+<span class="text">Dashboard</span>
+
+</a>
+
+
+<a href="/notas" class="menu-item active">
+
+<span class="icon">📄</span>
+
+<span class="text">Notas</span>
+
+</a>
+
+
+<a href="/fornecedores" class="menu-item">
+
+<span class="icon">🏢</span>
+
+<span class="text">Fornecedores</span>
+
+</a>
+
+</nav>
+
+
+<div class="sidebar-footer">
+
+<a href="/logout" class="menu-item logout">
+
+<span class="icon">🚪</span>
+
+<span class="text">Sair</span>
+
+</a>
+
+</div>
+
+</div>
+
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+<h1>Importar Nota Fiscal</h1>
+
+
+
+<div class="import-container">
+
+
+<form method="POST" enctype="multipart/form-data" id="formImport">
+
+
+<label class="drop-area" id="dropArea">
+
+
+<h3>📥 Arraste o XML aqui</h3>
+
+<p>ou clique para selecionar</p>
+
+<input type="file" name="xml" id="fileInput" required>
+
+
+<div class="file-name" id="fileName"></div>
+
+
+</label>
+
+
+<button class="btn btn-import">
+
+Importar Nota Fiscal
+
+</button>
+
+
+</form>
+
+
+<div id="statusMsg" class="status-msg"></div>
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- JS -->
+
+<script>
+
+
+/* SIDEBAR */
+
+document
+
+.getElementById("toggleSidebar")
+
+.onclick = () => {
+
+document
+
+.getElementById("sidebar")
+
+.classList.toggle("collapsed");
+
+};
+
+
+
+/* DRAG AND DROP */
+
+const dropArea = document.getElementById("dropArea");
+
+const fileInput = document.getElementById("fileInput");
+
+const fileName = document.getElementById("fileName");
+
+
+
+dropArea.onclick = () => fileInput.click();
+
+
+
+fileInput.onchange = () => {
+
+fileName.innerText = "Arquivo: " + fileInput.files[0].name;
+
+};
+
+
+
+dropArea.addEventListener("dragover", e => {
+
+e.preventDefault();
+
+dropArea.classList.add("dragover");
+
+});
+
+
+dropArea.addEventListener("dragleave", () => {
+
+dropArea.classList.remove("dragover");
+
+});
+
+
+dropArea.addEventListener("drop", e => {
+
+e.preventDefault();
+
+fileInput.files = e.dataTransfer.files;
+
+fileName.innerText = "Arquivo: " + fileInput.files[0].name;
+
+dropArea.classList.remove("dragover");
+
+});
+
+
+/* LOADING */
+
+document
+
+.getElementById("formImport")
+
+.onsubmit = () => {
+
+document
+
+.getElementById("statusMsg")
+
+.innerHTML = "⏳ Importando nota...";
+
+};
+
+</script>
+
+
+</body>
+
+</html>

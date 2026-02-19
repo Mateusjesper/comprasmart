@@ -1,0 +1,582 @@
+/* ====================================
+BASE
+==================================== */
+
+body {
+
+margin:0;
+font-family:Segoe UI, Arial;
+
+background:#0f172a;
+color:white;
+
+overflow-x:hidden;
+
+}
+
+
+/* ====================================
+SCROLLBAR PROFISSIONAL
+==================================== */
+
+::-webkit-scrollbar {
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-track {
+
+background:#020617;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+background:#1e293b;
+border-radius:10px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+background:orange;
+
+}
+
+
+/* ====================================
+SIDEBAR SAAS PREMIUM
+==================================== */
+
+.sidebar {
+
+width:250px;
+height:100vh;
+
+background:linear-gradient(
+180deg,
+#020617 0%,
+#0f172a 100%
+);
+
+position:fixed;
+
+display:flex;
+flex-direction:column;
+
+transition:all .35s ease;
+
+border-right:1px solid #1e293b;
+
+box-shadow:4px 0 20px rgba(0,0,0,0.4);
+
+z-index:1000;
+
+}
+
+
+/* COLLAPSE */
+
+.sidebar.collapsed {
+
+width:70px;
+
+}
+
+
+/* HEADER */
+
+.sidebar-header {
+
+display:flex;
+align-items:center;
+
+gap:10px;
+
+padding:20px;
+
+}
+
+
+.logo {
+
+font-size:18px;
+
+font-weight:600;
+
+white-space:nowrap;
+
+transition:all .3s;
+
+}
+
+
+/* ESCONDER LOGO */
+
+.sidebar.collapsed .logo {
+
+opacity:0;
+width:0;
+
+}
+
+
+/* BOTÃO */
+
+.toggle {
+
+background:none;
+border:none;
+
+color:#94a3b8;
+
+font-size:20px;
+
+cursor:pointer;
+
+transition:.2s;
+
+}
+
+
+.toggle:hover {
+
+color:white;
+transform:scale(1.1);
+
+}
+
+
+/* ====================================
+MENU
+==================================== */
+
+.sidebar-menu {
+
+flex:1;
+
+margin-top:10px;
+
+}
+
+
+.menu-item {
+
+display:flex;
+align-items:center;
+
+gap:15px;
+
+padding:14px 20px;
+
+color:#94a3b8;
+
+text-decoration:none;
+
+transition:all .25s ease;
+
+position:relative;
+
+border-left:3px solid transparent;
+
+}
+
+
+.menu-item:hover {
+
+background:#1e293b;
+
+color:white;
+
+border-left:3px solid orange;
+
+transform:translateX(5px);
+
+}
+
+
+/* ÍCONE */
+
+.icon {
+
+font-size:20px;
+
+min-width:20px;
+
+text-align:center;
+
+}
+
+
+/* TEXTO */
+
+.text {
+
+transition:all .3s;
+
+white-space:nowrap;
+
+}
+
+
+/* ESCONDER TEXTO */
+
+.sidebar.collapsed .text {
+
+opacity:0;
+width:0;
+
+}
+
+
+/* CENTRALIZAR */
+
+.sidebar.collapsed .menu-item {
+
+justify-content:center;
+
+}
+
+
+/* TOOLTIP */
+
+.sidebar.collapsed .menu-item:hover::after {
+
+content:attr(data-title);
+
+position:absolute;
+
+left:80px;
+
+background:#020617;
+
+padding:6px 12px;
+
+border-radius:6px;
+
+font-size:14px;
+
+white-space:nowrap;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.5);
+
+}
+
+
+/* FOOTER */
+
+.sidebar-footer {
+
+margin-top:auto;
+
+padding:15px;
+
+}
+
+
+.logout {
+
+color:#ef4444;
+
+}
+
+
+/* ====================================
+MAIN
+==================================== */
+
+.main {
+
+margin-left:250px;
+
+padding:30px;
+
+transition:.35s;
+
+}
+
+
+.sidebar.collapsed ~ .main {
+
+margin-left:70px;
+
+}
+
+
+/* ====================================
+CARDS PROFISSIONAIS
+==================================== */
+
+.cards {
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:20px;
+
+}
+
+
+.card {
+
+background:linear-gradient(
+145deg,
+#1e293b,
+#0f172a
+);
+
+padding:20px;
+
+border-radius:10px;
+
+border-left:5px solid orange;
+
+transition:all .3s;
+
+cursor:pointer;
+
+}
+
+
+.card:hover {
+
+transform:translateY(-5px);
+
+box-shadow:0 15px 25px rgba(0,0,0,0.5);
+
+}
+
+
+.card h3 {
+
+margin:0;
+opacity:.8;
+
+}
+
+
+.card p {
+
+font-size:26px;
+
+margin-top:10px;
+
+font-weight:bold;
+
+}
+
+
+/* ====================================
+GRAFICO
+==================================== */
+
+.grafico {
+
+margin-top:40px;
+
+background:linear-gradient(
+145deg,
+#1e293b,
+#020617
+);
+
+padding:20px;
+
+border-radius:10px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+
+}
+
+
+/* ====================================
+TABELAS PROFISSIONAIS
+==================================== */
+
+table {
+
+width:100%;
+
+border-collapse:collapse;
+
+background:#1e293b;
+
+border-radius:10px;
+
+overflow:hidden;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.5);
+
+}
+
+
+th {
+
+background:#020617;
+
+padding:15px;
+
+text-align:left;
+
+font-weight:600;
+
+}
+
+
+td {
+
+padding:12px;
+
+transition:.2s;
+
+}
+
+
+tr {
+
+transition:.2s;
+
+}
+
+
+tr:hover {
+
+background:#020617;
+
+}
+
+
+/* ====================================
+BOTÕES
+==================================== */
+
+.btn {
+
+background:linear-gradient(
+145deg,
+orange,
+#ea580c
+);
+
+padding:6px 14px;
+
+border-radius:6px;
+
+color:white;
+
+border:none;
+
+cursor:pointer;
+
+transition:.2s;
+
+font-weight:bold;
+
+}
+
+
+.btn:hover {
+
+transform:scale(1.05);
+
+box-shadow:0 5px 15px rgba(0,0,0,0.4);
+
+}
+
+
+/* ====================================
+BADGE
+==================================== */
+
+.badge {
+
+background:orange;
+
+color:white;
+
+border-radius:50%;
+
+padding:3px 8px;
+
+font-size:11px;
+
+margin-left:5px;
+
+animation:badge .3s;
+
+}
+
+
+@keyframes badge {
+
+0%{
+
+transform:scale(0);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+
+/* ====================================
+VARIAÇÃO
+==================================== */
+
+.aumento {
+
+color:#ef4444;
+
+font-weight:bold;
+
+}
+
+
+.reducao {
+
+color:#22c55e;
+
+font-weight:bold;
+
+}
+
+
+.igual {
+
+color:#94a3b8;
+
+}
+
+
+/* ====================================
+RESPONSIVO
+==================================== */
+
+@media(max-width:900px){
+
+.sidebar{
+
+width:70px;
+
+}
+
+.main{
+
+margin-left:70px;
+
+}
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+}

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Itens da Nota</title>
+
+<link rel="stylesheet" href="/static/dashboard.css">
+
+</head>
+
+<body>
+
+
+<!-- =========================
+SIDEBAR PADRÃO
+========================= -->
+
+<div id="sidebar" class="sidebar">
+
+
+<div class="sidebar-header">
+
+<button id="toggleSidebar" class="toggle">
+
+☰
+
+</button>
+
+<span class="logo">
+
+CompraSmart
+
+</span>
+
+</div>
+
+
+
+<nav class="sidebar-menu">
+
+
+<a href="/"
+
+class="menu-item"
+
+data-title="Dashboard">
+
+<span class="icon">📊</span>
+
+<span class="text">
+
+Dashboard
+
+</span>
+
+</a>
+
+
+
+<a href="/notas"
+
+class="menu-item active"
+
+data-title="Notas">
+
+<span class="icon">📄</span>
+
+<span class="text">
+
+Notas
+
+</span>
+
+</a>
+
+
+
+<a href="/fornecedores"
+
+class="menu-item"
+
+data-title="Fornecedores">
+
+<span class="icon">🏢</span>
+
+<span class="text">
+
+Fornecedores
+
+</span>
+
+</a>
+
+
+</nav>
+
+
+
+<div class="sidebar-footer">
+
+
+<a href="/logout"
+
+class="menu-item logout"
+
+data-title="Sair">
+
+<span class="icon">🚪</span>
+
+<span class="text">
+
+Sair
+
+</span>
+
+</a>
+
+
+</div>
+
+</div>
+
+
+
+<!-- =========================
+MAIN
+========================= -->
+
+<div class="main">
+
+
+<h1>
+
+Itens da Nota
+
+</h1>
+
+
+
+<table class="tabela">
+
+
+
+<tr>
+
+<th>Código</th>
+
+<th>Descrição</th>
+
+<th>Qtd</th>
+
+<th>Valor Atual</th>
+
+<th>Valor Anterior</th>
+
+<th>Diferença</th>
+
+<th>Variação</th>
+
+<th>Total</th>
+
+<th>Economia</th>
+
+</tr>
+
+
+
+{% for item in itens %}
+
+
+
+<tr>
+
+
+
+<td>
+
+{{ item.codigo }}
+
+</td>
+
+
+
+<td>
+
+{{ item.descricao }}
+
+</td>
+
+
+
+<td>
+
+{{ "%.2f"|format(item.quantidade) }}
+
+</td>
+
+
+
+<td>
+
+<strong>
+
+R$ {{ "%.2f"|format(item.valor_unitario) }}
+
+</strong>
+
+</td>
+
+
+
+<td>
+
+
+{% if item.preco_anterior %}
+
+<span style="color:#9ca3af">
+
+R$ {{ "%.2f"|format(item.preco_anterior) }}
+
+</span>
+
+{% else %}
+
+-
+
+{% endif %}
+
+
+</td>
+
+
+
+<td class="{{ item.variacao }}">
+
+
+{% if item.variacao_valor > 0 %}
+
+▲ + R$ {{ "%.2f"|format(item.variacao_valor) }}
+
+{% elif item.variacao_valor < 0 %}
+
+▼ R$ {{ "%.2f"|format(item.variacao_valor) }}
+
+{% else %}
+
+-
+
+{% endif %}
+
+
+</td>
+
+
+
+<td class="{{ item.variacao }}">
+
+
+{% if item.variacao_percentual > 0 %}
+
+▲ {{ "%.2f"|format(item.variacao_percentual) }} %
+
+{% elif item.variacao_percentual < 0 %}
+
+▼ {{ "%.2f"|format(item.variacao_percentual) }} %
+
+{% else %}
+
+-
+
+{% endif %}
+
+
+</td>
+
+
+
+<td>
+
+<strong>
+
+R$
+
+{{
+
+"%.2f"|format(
+
+item.quantidade * item.valor_unitario
+
+)
+
+}}
+
+</strong>
+
+</td>
+
+
+
+<td class="reducao">
+
+
+{% if item.economia > 0 %}
+
+💰 R$ {{ "%.2f"|format(item.economia) }}
+
+{% else %}
+
+-
+
+{% endif %}
+
+
+</td>
+
+
+
+</tr>
+
+
+
+{% endfor %}
+
+
+
+</table>
+
+
+
+<br>
+
+
+
+<a class="btn" href="/notas">
+
+⬅ Voltar para Notas
+
+</a>
+
+
+
+</div>
+
+
+
+<!-- =========================
+SIDEBAR JS
+========================= -->
+
+<script>
+
+
+document
+.getElementById("toggleSidebar")
+.onclick = () => {
+
+document
+.getElementById("sidebar")
+.classList.toggle("collapsed");
+
+};
+
+</script>
+
+
+
+</body>
+
+</html>

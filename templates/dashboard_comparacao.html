@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Comparação de Preços</title>
+<link rel="stylesheet" href="/static/dashboard.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>CompraSmart</h2>
+
+<a href="/">Dashboard</a>
+<a href="/notas">Notas</a>
+<a href="/dashboard/comparacao">Comparação</a>
+<a href="/logout">Sair</a>
+</div>
+
+<div class="main">
+
+<h1>Comparação de Preços</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>⬆ Aumentos</h3>
+<p>{{ aumento }}</p>
+</div>
+
+<div class="card">
+<h3>⬇ Reduções</h3>
+<p>{{ reducao }}</p>
+</div>
+
+<div class="card">
+<h3>⚖ Sem mudança</h3>
+<p>{{ igual }}</p>
+</div>
+
+</div>
+
+<h2>Últimas variações</h2>
+
+<table class="tabela">
+
+<tr>
+<th>Produto</th>
+<th>Preço</th>
+<th>Variação</th>
+</tr>
+
+{% for item in ultimos %}
+
+<tr>
+
+<td>{{ item.descricao }}</td>
+
+<td>
+R$ {{ "%.2f"|format(item.valor_unitario) }}
+</td>
+
+<td class="{{ item.variacao }}">
+{{ item.variacao }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

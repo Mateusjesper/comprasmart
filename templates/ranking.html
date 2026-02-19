@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Ranking de Fornecedores</title>
+
+<link rel="stylesheet" href="/static/dashboard.css">
+
+<style>
+
+.score-alto {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.score-medio {
+    color: #f59e0b;
+    font-weight: bold;
+}
+
+.score-baixo {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>CompraSmart</h2>
+
+<a href="/">Painel de Bordo</a>
+<a href="/notas">Notas</a>
+<a href="/fornecedores">Fornecedores</a>
+<a href="/ranking">Ranking</a>
+<a href="/logout">Sair</a>
+
+</div>
+
+<!-- CONTEÚDO -->
+
+<div class="main">
+
+<h1>Ranking de Fornecedores</h1>
+
+<table class="tabela">
+
+<tr>
+<th>Posição</th>
+<th>Fornecedor</th>
+<th>Total Comprado</th>
+<th>Entregas no Prazo</th>
+<th>Atrasos</th>
+<th>Score</th>
+</tr>
+
+{% for f in ranking %}
+
+<tr>
+
+<td>#{{ loop.index }}</td>
+
+<td>{{ f.nome }}</td>
+
+<td>
+R$ {{ "%.2f"|format(f.total_compras or 0) }}
+</td>
+
+<td>{{ f.entregas_no_prazo or 0 }}</td>
+
+<td>{{ f.entregas_atrasadas or 0 }}</td>
+
+<td>
+
+{% set score = f.score or 0 %}
+
+{% if score >= 70 %}
+<span class="score-alto">{{ score }}</span>
+
+{% elif score >= 40 %}
+<span class="score-medio">{{ score }}</span>
+
+{% else %}
+<span class="score-baixo">{{ score }}</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

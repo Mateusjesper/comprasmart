@@ -1,23 +1,394 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
+
 <head>
+
+<meta charset="UTF-8">
+
 <title>CompraSmart</title>
-<link rel="stylesheet" href="/static/style.css">
+
+<link rel="stylesheet" href="/static/dashboard.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+
 </head>
 
 <body>
 
-<h1>Dashboard</h1>
 
-<p>Empresa: {{ empresa }}</p>
+<!-- SIDEBAR -->
 
-<div>Notas aprovadas: {{ dados.notas }}</div>
-<div>Valor comprado: R$ {{ dados.valor }}</div>
-<div>Economia: R$ {{ dados.economia }}</div>
-<div>Fornecedores: {{ dados.fornecedores }}</div>
+<div id="sidebar" class="sidebar">
 
-<a href="/logout">Sair</a>
+
+<div class="sidebar-header">
+
+<button id="toggleSidebar" class="toggle">
+
+☰
+
+</button>
+
+<span class="logo">
+
+CompraSmart
+
+</span>
+
+</div>
+
+
+
+<nav class="sidebar-menu">
+
+
+<a href="/" class="menu-item active">
+
+<span class="icon">📊</span>
+
+<span class="text">Dashboard</span>
+
+</a>
+
+
+
+<a href="/notas" class="menu-item">
+
+<span class="icon">📄</span>
+
+<span class="text">
+
+Notas
+
+<span id="badge" class="badge" style="display:none">
+
+0
+
+</span>
+
+</span>
+
+</a>
+
+
+
+<a href="/fornecedores" class="menu-item">
+
+<span class="icon">🏢</span>
+
+<span class="text">Fornecedores</span>
+
+</a>
+
+
+</nav>
+
+
+
+<div class="sidebar-footer">
+
+<a href="/logout" class="menu-item logout">
+
+<span class="icon">🚪</span>
+
+<span class="text">Sair</span>
+
+</a>
+
+</div>
+
+
+</div>
+
+
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+<h1>Painel de Bordo</h1>
+
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<h3>Nº de Notas</h3>
+
+<p>{{ dados.notas }}</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Total Comprado</h3>
+
+<p>R$ {{ dados.valor }}</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Economia</h3>
+
+<p style="color:#22c55e">
+
+R$ {{ dados.economia }}
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Fornecedores</h3>
+
+<p>{{ dados.fornecedores }}</p>
+
+</div>
+
+
+</div>
+
+
+
+<div class="grafico">
+
+<canvas id="graficoCompras"></canvas>
+
+</div>
+
+
+
+
+<div class="eventos">
+
+<h3>Atividade Recente</h3>
+
+<ul id="listaEventos">
+
+<li>Sistema iniciado</li>
+
+</ul>
+
+</div>
+
+
+</div>
+
+
+
+
+<div id="toast" class="toast"></div>
+
+
+
+
+
+<script>
+
+
+/* SIDEBAR */
+
+const sidebar = document.getElementById("sidebar");
+
+document.getElementById("toggleSidebar").onclick = () => {
+
+sidebar.classList.toggle("collapsed");
+
+};
+
+
+
+
+
+/* BADGE INTELIGENTE */
+
+let badgeCount = 0;
+
+function atualizarBadge(){
+
+const badge = document.getElementById("badge");
+
+if(badgeCount > 0){
+
+badge.style.display="inline-block";
+
+badge.innerText=badgeCount;
+
+}else{
+
+badge.style.display="none";
+
+}
+
+}
+
+
+
+
+
+/* SOCKET */
+
+const socket = io();
+
+socket.on("nova_nf", data=>{
+
+badgeCount++;
+
+atualizarBadge();
+
+mostrarToast(data.mensagem);
+
+addEvento(data.mensagem);
+
+});
+
+
+
+
+
+
+/* TOAST */
+
+function mostrarToast(msg){
+
+const toast=document.getElementById("toast");
+
+toast.innerText=msg;
+
+toast.style.display="block";
+
+setTimeout(()=>{
+
+toast.style.display="none";
+
+},3000);
+
+}
+
+
+
+
+
+/* EVENTOS */
+
+function addEvento(msg){
+
+const li=document.createElement("li");
+
+li.innerText=msg;
+
+document.getElementById("listaEventos").prepend(li);
+
+}
+
+
+
+
+
+
+/* GRAFICO SAAS PREMIUM */
+
+const ctx=document.getElementById("graficoCompras").getContext("2d");
+
+
+const gradient = ctx.createLinearGradient(0,0,0,400);
+
+gradient.addColorStop(0,"rgba(249,115,22,0.4)");
+
+gradient.addColorStop(1,"rgba(249,115,22,0)");
+
+
+
+new Chart(ctx,{
+
+type:"line",
+
+data:{
+
+labels: {{ grafico.meses|tojson }},
+
+datasets:[
+
+{
+
+label:"Compras",
+
+data: {{ grafico.compras|tojson }},
+
+borderColor:"#f97316",
+
+backgroundColor:gradient,
+
+fill:true,
+
+tension:.4,
+
+pointRadius:4
+
+},
+
+{
+
+label:"Economia",
+
+data: {{ grafico.economia|tojson }},
+
+borderColor:"#22c55e",
+
+backgroundColor:"rgba(34,197,94,0.1)",
+
+fill:true,
+
+tension:.4,
+
+pointRadius:4
+
+}
+
+]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{labels:{color:"white"}}
+
+},
+
+scales:{
+
+x:{ticks:{color:"white"}},
+
+y:{ticks:{color:"white"}}
+
+}
+
+}
+
+});
+
+
+</script>
 
 
 </body>
+
 </html>

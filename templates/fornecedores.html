@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Fornecedores</title>
+
+<link rel="stylesheet" href="/static/dashboard.css">
+
+<script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+
+<style>
+
+.valor{
+
+font-weight:bold;
+color:#22c55e;
+
+}
+
+.nome{
+
+font-weight:600;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<div id="sidebar" class="sidebar">
+
+
+<div class="sidebar-header">
+
+<button id="toggleSidebar" class="toggle">
+
+☰
+
+</button>
+
+<span class="logo">
+
+CompraSmart
+
+</span>
+
+</div>
+
+
+
+<nav class="sidebar-menu">
+
+
+<a href="/"
+class="menu-item">
+
+<span class="icon">📊</span>
+
+<span class="text">
+
+Dashboard
+
+</span>
+
+</a>
+
+
+
+<a href="/notas"
+class="menu-item">
+
+<span class="icon">📄</span>
+
+<span class="text">
+
+Notas
+
+<span id="badge" class="badge" style="display:none">0</span>
+
+</span>
+
+</a>
+
+
+
+<a href="/fornecedores"
+class="menu-item active">
+
+<span class="icon">🏢</span>
+
+<span class="text">
+
+Fornecedores
+
+</span>
+
+</a>
+
+
+</nav>
+
+
+
+<div class="sidebar-footer">
+
+<a href="/logout"
+class="menu-item logout">
+
+<span class="icon">🚪</span>
+
+<span class="text">
+
+Sair
+
+</span>
+
+</a>
+
+</div>
+
+
+</div>
+
+
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+<h1>Fornecedores</h1>
+
+
+
+
+<div class="grafico">
+
+
+<table>
+
+
+<tr>
+
+<th>Fornecedor</th>
+
+<th>CNPJ</th>
+
+<th>Total Comprado</th>
+
+<th>Status</th>
+
+</tr>
+
+
+
+{% for f in fornecedores %}
+
+<tr>
+
+
+<td class="nome">
+
+{{ f.nome }}
+
+</td>
+
+
+
+<td>
+
+{{ f.cnpj }}
+
+</td>
+
+
+
+<td class="valor">
+
+R$ {{ "%.2f"|format(f.total_compras or 0) }}
+
+</td>
+
+
+
+<td>
+
+{% if f.total_compras > 50000 %}
+
+<span style="color:#22c55e">
+
+Excelente
+
+</span>
+
+{% elif f.total_compras > 10000 %}
+
+<span style="color:#f59e0b">
+
+Bom
+
+</span>
+
+{% else %}
+
+<span style="color:#94a3b8">
+
+Novo
+
+</span>
+
+{% endif %}
+
+</td>
+
+
+
+</tr>
+
+{% endfor %}
+
+
+
+</table>
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+/* SIDEBAR */
+
+document.getElementById("toggleSidebar").onclick = ()=>{
+
+document.getElementById("sidebar").classList.toggle("collapsed");
+
+};
+
+
+
+
+/* BADGE REALTIME */
+
+const socket = io();
+
+let badge = 0;
+
+socket.on("nova_nf",data=>{
+
+badge++;
+
+const el = document.getElementById("badge");
+
+el.style.display="inline-block";
+
+el.innerText=badge;
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>

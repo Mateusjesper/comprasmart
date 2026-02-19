@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Notas Fiscais</title>
+
+<link rel="stylesheet" href="/static/dashboard.css">
+
+<script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+
+<style>
+
+.status-dot{
+width:12px;
+height:12px;
+border-radius:50%;
+display:inline-block;
+}
+
+.verde{background:#22c55e;}
+.amarelo{background:#f59e0b;}
+.vermelho{background:#ef4444;}
+
+.acoes{
+display:flex;
+gap:5px;
+align-items:center;
+}
+
+.filtro{
+margin-bottom:20px;
+}
+
+input[type="date"], select{
+
+padding:6px;
+background:#020617;
+color:white;
+border:1px solid #1e293b;
+border-radius:6px;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR PREMIUM -->
+
+<div id="sidebar" class="sidebar">
+
+
+<div class="sidebar-header">
+
+<button id="toggleSidebar" class="toggle">
+
+☰
+
+</button>
+
+<span class="logo">
+
+CompraSmart
+
+</span>
+
+</div>
+
+
+
+<nav class="sidebar-menu">
+
+
+<a href="/"
+class="menu-item">
+
+<span class="icon">📊</span>
+
+<span class="text">Dashboard</span>
+
+</a>
+
+
+
+<a href="/notas"
+class="menu-item active">
+
+<span class="icon">📄</span>
+
+<span class="text">
+
+Notas
+
+<span id="badge" class="badge" style="display:none">0</span>
+
+</span>
+
+</a>
+
+
+
+<a href="/fornecedores"
+class="menu-item">
+
+<span class="icon">🏢</span>
+
+<span class="text">Fornecedores</span>
+
+</a>
+
+
+</nav>
+
+
+
+<div class="sidebar-footer">
+
+<a href="/logout"
+class="menu-item logout">
+
+<span class="icon">🚪</span>
+
+<span class="text">Sair</span>
+
+</a>
+
+</div>
+
+</div>
+
+
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+<h1>Notas Fiscais</h1>
+
+
+
+<div style="margin-bottom:20px">
+
+<a class="btn" href="/notas/importar">
+
+Importar XML
+
+</a>
+
+</div>
+
+
+
+
+<form method="get" class="filtro">
+
+<label>Filtrar mês:</label>
+
+<input type="month"
+
+name="mes"
+
+value="{{ mes_selecionado or '' }}">
+
+<button class="btn">Filtrar</button>
+
+<a class="btn" href="/notas">Limpar</a>
+
+</form>
+
+
+
+
+
+<table>
+
+
+<tr>
+
+<th>Status</th>
+
+<th>ID</th>
+
+<th>NF</th>
+
+<th>Fornecedor</th>
+
+<th>Valor</th>
+
+<th>Compra</th>
+
+<th>Previsão</th>
+
+<th>Entrega</th>
+
+<th>Atraso</th>
+
+<th>Ações</th>
+
+</tr>
+
+
+
+
+
+{% for nota in notas %}
+
+
+<tr>
+
+<form action="/notas/status/{{ nota.id }}" method="post">
+
+
+<td>
+
+{% if nota.atrasada %}
+
+<span class="status-dot vermelho"></span>
+
+{% elif nota.status == "entregue" %}
+
+<span class="status-dot verde"></span>
+
+{% else %}
+
+<span class="status-dot amarelo"></span>
+
+{% endif %}
+
+</td>
+
+
+
+<td>{{ nota.id }}</td>
+
+
+<td>{{ nota.numero_nf or "-" }}</td>
+
+
+<td>{{ nota.fornecedor.nome if nota.fornecedor else "-" }}</td>
+
+
+<td>
+
+R$ {{ "%.2f"|format(nota.valor_total) }}
+
+</td>
+
+
+<td>
+
+{{ nota.data_compra.strftime("%d/%m/%Y") if nota.data_compra else "-" }}
+
+</td>
+
+
+<td>
+
+<input type="date"
+
+name="data_prevista"
+
+value="{{ nota.data_prevista }}"
+
+onchange="this.form.submit()">
+
+</td>
+
+
+
+<td>
+
+<input type="date"
+
+name="data_entrega"
+
+value="{{ nota.data_entrega }}"
+
+onchange="this.form.submit()">
+
+</td>
+
+
+
+<td>
+
+{% if nota.dias_atraso > 0 %}
+
+<span style="color:red">
+
+{{ nota.dias_atraso }} dias
+
+</span>
+
+{% else %}
+
+-
+
+{% endif %}
+
+</td>
+
+
+
+<td>
+
+<div class="acoes">
+
+
+<select name="status"
+
+onchange="this.form.submit()">
+
+
+<option value="a_caminho"
+
+{% if nota.status=="a_caminho" %}selected{% endif %}>
+
+A caminho
+
+</option>
+
+
+<option value="entregue"
+
+{% if nota.status=="entregue" %}selected{% endif %}>
+
+Entregue
+
+</option>
+
+
+</select>
+
+
+
+<a class="btn"
+
+href="/notas/itens/{{ nota.id }}">
+
+Itens
+
+</a>
+
+</form>
+
+
+
+
+<form action="/notas/excluir/{{ nota.id }}"
+
+method="post"
+
+onsubmit="return confirm('Excluir nota?')">
+
+
+<button class="btn"
+
+style="background:#ef4444">
+
+Excluir
+
+</button>
+
+</form>
+
+
+</div>
+
+</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+
+
+<script>
+
+
+/* SIDEBAR */
+
+document.getElementById("toggleSidebar").onclick = ()=>{
+
+document.getElementById("sidebar").classList.toggle("collapsed");
+
+};
+
+
+
+
+/* BADGE REALTIME */
+
+const socket = io();
+
+let badge = 0;
+
+socket.on("nova_nf",data=>{
+
+badge++;
+
+const el=document.getElementById("badge");
+
+el.style.display="inline-block";
+
+el.innerText=badge;
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
